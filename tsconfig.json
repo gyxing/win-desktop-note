@@ -1,0 +1,19 @@
+{
+  "extends": "./src/.umi/tsconfig.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "types": ["node"]
+  },
+  "include": [
+    ".umirc.ts",
+    "src/**/*",
+    "typings.d.ts"
+  ],
+  "exclude": [
+    "dist",
+    "dist-electron",
+    "electron",
+    "release",
+    "scripts"
+  ]
+}

@@ -1,0 +1,6 @@
+node_modules
+.umi
+.umi-production
+/public/hikvision
+/public/mpegts.js
+/public/iconfont.js

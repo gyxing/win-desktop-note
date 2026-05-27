@@ -1,0 +1,277 @@
+@paper-border: rgba(80, 72, 56, 0.14);
+@paper-bg: rgba(255, 252, 244, 0.9);
+@paper-bg-strong: rgba(255, 252, 244, 0.96);
+@paper-bg-hover: rgba(255, 249, 231, 0.96);
+@text-primary: #3f3a33;
+@text-secondary: #5c554a;
+@icon-color: #665d4e;
+@shadow-soft: 0 4px 14px rgba(52, 46, 34, 0.08);
+@shadow-card: 0 8px 24px rgba(48, 42, 30, 0.12);
+@shadow-popover: 0 12px 30px rgba(48, 42, 30, 0.16);
+@sticky-note-width: 172px;
+
+.note-surface {
+  position: absolute;
+  inset: 0;
+  padding: 18px;
+}
+
+.surface-action {
+  position: absolute;
+  right: 18px;
+  bottom: 18px;
+  z-index: 1250;
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border: 1px solid @paper-border;
+  border-radius: 9px;
+  background: @paper-bg;
+  color: #4c463d;
+  cursor: pointer;
+  box-shadow: @shadow-soft;
+
+  span {
+    position: relative;
+    width: 14px;
+    height: 14px;
+
+    &::before,
+    &::after {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      content: "";
+      border-radius: 999px;
+      background: @icon-color;
+      transform: translate(-50%, -50%);
+    }
+
+    &::before {
+      width: 14px;
+      height: 2px;
+    }
+
+    &::after {
+      width: 2px;
+      height: 14px;
+    }
+  }
+
+  &:hover {
+    background: @paper-bg-hover;
+    box-shadow: 0 7px 18px rgba(52, 46, 34, 0.14);
+  }
+}
+
+.sticky-note {
+  position: absolute;
+  width: @sticky-note-width;
+  min-height: 96px;
+  padding: 14px 14px 12px;
+  border: 1px solid rgba(92, 78, 48, 0.1);
+  border-radius: 7px;
+  color: @text-primary;
+  cursor: grab;
+  box-shadow: @shadow-card;
+  transition: box-shadow 160ms ease, transform 160ms ease;
+
+  &:active {
+    cursor: grabbing;
+  }
+
+  &.is-pinned {
+    border-color: rgba(105, 84, 38, 0.22);
+  }
+
+  &:hover {
+    box-shadow: 0 10px 28px rgba(48, 42, 30, 0.16);
+  }
+}
+
+.note-text {
+  display: -webkit-box;
+  margin: 0;
+  overflow: hidden;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  -webkit-box-orient: vertical;
+}
+
+.note-editor {
+  width: 100%;
+  min-height: 84px;
+  padding: 0;
+  resize: none;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: @text-primary;
+  line-height: 1.55;
+}
+
+.note-menu {
+  position: absolute;
+  right: 8px;
+  top: 8px;
+  display: grid;
+  gap: 4px;
+  width: 96px;
+  padding: 6px;
+  border: 1px solid rgba(70, 64, 52, 0.14);
+  border-radius: 7px;
+  background: @paper-bg-strong;
+  box-shadow: 0 10px 26px rgba(42, 36, 24, 0.16);
+
+  button {
+    min-height: 26px;
+    border-radius: 5px;
+    color: #4c463d;
+    text-align: left;
+  }
+}
+
+.note-menu button,
+.settings-header button,
+.segmented-control button {
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.note-menu button:hover,
+.settings-header button:hover,
+.segmented-control button:hover {
+  background: rgba(76, 70, 61, 0.08);
+}
+
+.overflow-tag {
+  position: absolute;
+  right: 60px;
+  bottom: 18px;
+  z-index: 1200;
+  height: 34px;
+  padding: 0 12px;
+  border: 1px solid @paper-border;
+  border-radius: 9px;
+  background: rgba(255, 252, 244, 0.82);
+  color: @text-secondary;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(52, 46, 34, 0.1);
+
+  &.is-active {
+    background: @paper-bg-hover;
+  }
+}
+
+.overflow-panel {
+  position: absolute;
+  right: 18px;
+  bottom: 60px;
+  z-index: 1100;
+  display: grid;
+  gap: 8px;
+  width: 220px;
+  max-height: 260px;
+  padding: 10px;
+  overflow-y: auto;
+  border: 1px solid @paper-border;
+  border-radius: 8px;
+  background: rgba(255, 252, 244, 0.94);
+  box-shadow: @shadow-popover;
+}
+
+.overflow-item {
+  width: 100%;
+  padding: 9px 10px;
+  border: 1px solid rgba(90, 78, 52, 0.1);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.46);
+  color: #484238;
+  cursor: pointer;
+  text-align: left;
+
+  span {
+    display: -webkit-box;
+    overflow: hidden;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+    -webkit-box-orient: vertical;
+  }
+}
+
+.settings-popover {
+  position: absolute;
+  right: 18px;
+  top: 56px;
+  z-index: 1300;
+  width: 250px;
+  padding: 12px;
+  border: 1px solid @paper-border;
+  border-radius: 8px;
+  background: @paper-bg-strong;
+  color: #4c463d;
+  box-shadow: @shadow-popover;
+}
+
+.settings-header,
+.settings-row,
+.settings-slider,
+.settings-check {
+  display: flex;
+  align-items: center;
+}
+
+.settings-header {
+  justify-content: space-between;
+  margin-bottom: 10px;
+
+  button {
+    width: 26px;
+    height: 26px;
+    border-radius: 5px;
+  }
+}
+
+.settings-row,
+.settings-slider,
+.settings-check {
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.segmented-control {
+  display: grid;
+  grid-template-columns: repeat(4, 28px) 48px;
+  gap: 4px;
+
+  button,
+  input {
+    height: 26px;
+    border: 1px solid @paper-border;
+    border-radius: 5px;
+    text-align: center;
+  }
+
+  button.is-selected {
+    background: rgba(225, 208, 154, 0.42);
+  }
+
+  input {
+    width: 48px;
+    background: rgba(255, 255, 255, 0.55);
+    color: #4c463d;
+  }
+}
+
+.settings-check {
+  justify-content: flex-start;
+}
+
+.settings-slider input {
+  width: 150px;
+}
